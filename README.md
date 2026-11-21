@@ -19,6 +19,7 @@ TelepathyV2 is written from scratch and designed to be lightweight, configurable
 - Optional pigeon post mode (message delivery takes time)
 - Fully configurable via MCM
 - Works with the War Sails DLC
+- Pending requests survive saving and loading
 
 ---
 
@@ -45,8 +46,8 @@ otherwise the mod may not activate.
 
 ## Game Version
 
-- Works with **Bannerlord 1.3.13**
-- Older versions were not tested, but it should work.
+- Works with **Bannerlord 1.3.13 - 1.5.7**, depending on the TelepathyV2 build.
+- This build targets **Bannerlord 1.5.7**. Intermediate versions are unverified.
 
 ---
 

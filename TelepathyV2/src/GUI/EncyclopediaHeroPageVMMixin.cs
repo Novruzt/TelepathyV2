@@ -10,79 +10,82 @@ namespace TelepathyV2
     [ViewModelMixin("RefreshValues")]
     public sealed class EncyclopediaHeroPageVMMixin : BaseViewModelMixin<EncyclopediaHeroPageVM>
     {
-        private readonly Hero _hero;
-        private readonly string _btnText;
+        private TelepathyBehaviour _behaviour;
+        private TelepathyBehaviour.RequestStatus _offer;
 
         public EncyclopediaHeroPageVMMixin(EncyclopediaHeroPageVM vm) : base(vm)
         {
-            this._hero = (vm.Obj as Hero);
-            this._btnText = new TextObject("{=TelepathyV2_Talk_To_Me}Talk to me!", null).ToString();
-            vm.RefreshValues();
+            OnRefresh();
+        }
+
+        public override void OnRefresh()
+        {
+            TelepathyBehaviour current = TelepathyBehaviour.Current;
+            // The page can outlive a campaign load. Listen to the current queue only.
+            if (_behaviour != current)
+            {
+                if (_behaviour != null)
+                    _behaviour.RequestsChanged -= OnRefresh;
+
+                _behaviour = current;
+
+                if (_behaviour != null)
+                    _behaviour.RequestsChanged += OnRefresh;
+            }
+
+            _offer = _behaviour?.DescribeRequest(ViewModel?.Obj as Hero) ?? default;
+
+            OnPropertyChanged(nameof(TelepathyVisible));
+            OnPropertyChanged(nameof(TelepathyEnabled));
+            OnPropertyChanged(nameof(TelepathyButtonText));
+            OnPropertyChanged(nameof(TelepathyStatus));
+            OnPropertyChanged(nameof(TelepathyStatusVisible));
+            OnPropertyChanged(nameof(TelepathyCost));
+            OnPropertyChanged(nameof(TelepathyCostVisible));
+        }
+
+        public override void OnFinalize()
+        {
+            if (_behaviour != null)
+                _behaviour.RequestsChanged -= OnRefresh;
+
+            _behaviour = null;
+
+            base.OnFinalize();
         }
 
         [DataSourceMethod]
-        public void CallToTalk()
+        public void ExecuteTelepathyRequest()
         {
-            TelepathyBehaviour.CallToTalk(this._hero);
+            var hero = ViewModel?.Obj as Hero;
 
-            // Notification after clicking
-            TextObject textObject = new TextObject("{=TelepathyV2_Hero_Will_Talk}{HeroName} will talk to you soon...", null);
-            textObject.SetTextVariable("HeroName", this._hero.Name);
+            if (_offer.Queued)
+                _behaviour?.CancelRequest(hero);
+            else
+                _behaviour?.RequestConversation(hero, _offer.Cost);
 
-            // Refresh UI properties
-            base.OnPropertyChanged("WillNotTalk");
-            base.OnPropertyChanged("CallToTalkText");
+            OnRefresh();
         }
 
         [DataSourceProperty]
-        public string CallToTalkText => this._btnText;
+        public bool TelepathyVisible => _offer.Visible;
 
         [DataSourceProperty]
-        public int TalkCost
-        {
-            get
-            {
-                if (HeroHelper.Settings.PigeonPostMode && HeroHelper.Settings.PigeonCostsMoney)
-                {
-                    return HeroHelper.CalculatePigeonCost(this._hero);
-                }
-                return 0;
-            }
-        }
+        public bool TelepathyEnabled => _offer.Enabled;
 
         [DataSourceProperty]
-        public bool IsCostVisible => TalkCost > 0;
+        public string TelepathyButtonText => new TextObject(_offer.Queued ? "{=TPV2_CancelRequest}Cancel request" : "{=TelepathyV2_Talk_To_Me}Talk to me!").ToString();
 
         [DataSourceProperty]
-        public bool CanTalkTo
-        {
-            get
-            {
-                return this._hero.CanTalkTo();
-            }
-        }
+        public string TelepathyStatus => _offer.Message?.ToString() ?? string.Empty;
 
         [DataSourceProperty]
-        public bool WillNotTalk
-        {
-            get
-            {
-                // 1. Check if hero is already in the call queue
-                if (TelepathyBehaviour.IsAlreadyQueued(this._hero))
-                    return false;
+        public bool TelepathyStatusVisible => _offer.Message != null;
 
-                // 2. If pigeon cost is active, check if the player has enough gold
-                if (HeroHelper.Settings.PigeonPostMode && HeroHelper.Settings.PigeonCostsMoney)
-                {
-                    int cost = HeroHelper.CalculatePigeonCost(this._hero);
-                    if (Hero.MainHero.Gold < cost)
-                    {
-                        return false;
-                    }
-                }
+        [DataSourceProperty]
+        public int TelepathyCost => _offer.Cost;
 
-                return true;
-            }
-        }
+        [DataSourceProperty]
+        public bool TelepathyCostVisible => TelepathyCost > 0;
     }
 }

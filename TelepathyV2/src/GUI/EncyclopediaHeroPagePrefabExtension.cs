@@ -1,24 +1,30 @@
-﻿using Bannerlord.UIExtenderEx.Attributes;
-using Bannerlord.UIExtenderEx.Prefabs2;
-using System.Reflection;
+﻿using System;
 using System.Xml;
+using Bannerlord.UIExtenderEx.Attributes;
+using Bannerlord.UIExtenderEx.Prefabs2;
 
-[PrefabExtension("EncyclopediaHeroPage", "descendant::TextWidget[@Text='@SkillsText']")]
-public sealed class EncyclopediaHeroPagePrefabExtension : PrefabExtensionInsertPatch
+namespace TelepathyV2
 {
-    public override InsertType Type => InsertType.Prepend;
-
-    private readonly XmlDocument _document;
-
-    public EncyclopediaHeroPagePrefabExtension()
+    // Keep the control beside Skills. The widget includes extra room for the unmet-hero notice.
+    [PrefabExtension("EncyclopediaHeroPage", "descendant::TextWidget[@Text='@SkillsText']")]
+    public sealed class EncyclopediaHeroPagePrefabExtension : PrefabExtensionInsertPatch
     {
-        _document = new XmlDocument();
-        _document.LoadXml("<EncyclopediaHeroPageInject />");
-    }
+        public override InsertType Type => InsertType.Prepend;
 
-    [PrefabExtensionInsertPatch.PrefabExtensionXmlDocumentAttribute(false)]
-    public XmlDocument GetPrefabExtension()
-    {
-        return this._document;
+        [PrefabExtensionXmlNode]
+        public XmlNode GetPrefabExtension()
+        {
+            const string resource = "TelepathyV2.EncyclopediaHeroPageInject.xml";
+            var document = new XmlDocument { XmlResolver = null };
+            using (var stream = typeof(EncyclopediaHeroPagePrefabExtension).Assembly.GetManifestResourceStream(resource))
+            {
+                if (stream == null)
+                    throw new InvalidOperationException($"Missing embedded prefab {resource}.");
+
+                document.Load(stream);
+            }
+
+            return document.DocumentElement;
+        }
     }
 }

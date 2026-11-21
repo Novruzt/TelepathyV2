@@ -12,6 +12,13 @@
     <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
     <FileAlignment>512</FileAlignment>
     <Deterministic>true</Deterministic>
+    <LangVersion>7.3</LangVersion>
+    <BannerlordRoot Condition="'$(BannerlordRoot)' == ''">D:\SteamLibrary\steamapps\common\Mount &amp; Blade II Bannerlord</BannerlordRoot>
+    <BannerlordWorkshopRoot Condition="'$(BannerlordWorkshopRoot)' == ''">D:\SteamLibrary\steamapps\workshop\content\261550</BannerlordWorkshopRoot>
+    <BannerlordClientBin>$(BannerlordRoot)\bin\Win64_Shipping_Client</BannerlordClientBin>
+    <HarmonyModule Condition="'$(HarmonyModule)' == ''">$(BannerlordWorkshopRoot)\2859188632</HarmonyModule>
+    <UIExtenderModule Condition="'$(UIExtenderModule)' == ''">$(BannerlordWorkshopRoot)\2859222409</UIExtenderModule>
+    <McmModule Condition="'$(McmModule)' == ''">$(BannerlordWorkshopRoot)\2859238197</McmModule>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
     <DebugSymbols>true</DebugSymbols>
@@ -30,74 +37,109 @@
     <ErrorReport>prompt</ErrorReport>
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
+  <!-- The game and required modules already supply these assemblies at runtime. -->
+  <ItemDefinitionGroup>
+    <Reference>
+      <Private>false</Private>
+    </Reference>
+  </ItemDefinitionGroup>
   <ItemGroup>
     <Reference Include="0Harmony">
-      <HintPath>D:\SteamLibrary\steamapps\workshop\content\261550\3623885977\bin\Win64_Shipping_Client\0Harmony.dll</HintPath>
-    </Reference>
-    <Reference Include="Bannerlord.ButterLib">
-      <HintPath>D:\SteamLibrary\steamapps\workshop\content\261550\2859232415\bin\Win64_Shipping_Client\Bannerlord.ButterLib.dll</HintPath>
-    </Reference>
-    <Reference Include="Bannerlord.ModuleLoader.Bannerlord.MBOptionScreen">
-      <HintPath>D:\SteamLibrary\steamapps\workshop\content\261550\2859238197\bin\Win64_Shipping_Client\Bannerlord.ModuleLoader.Bannerlord.MBOptionScreen.dll</HintPath>
+      <HintPath>$(HarmonyModule)\bin\Win64_Shipping_Client\0Harmony.dll</HintPath>
     </Reference>
     <Reference Include="Bannerlord.UIExtenderEx">
-      <HintPath>D:\SteamLibrary\steamapps\workshop\content\261550\2859222409\bin\Gaming.Desktop.x64_Shipping_Client\Bannerlord.UIExtenderEx.dll</HintPath>
-    </Reference>
-    <Reference Include="MCM.UI.Adapter.MCMv5">
-      <HintPath>D:\SteamLibrary\steamapps\workshop\content\261550\2859238197\bin\Win64_Shipping_Client\MCM.UI.Adapter.MCMv5.dll</HintPath>
+      <HintPath>$(UIExtenderModule)\bin\Win64_Shipping_Client\Bannerlord.UIExtenderEx.dll</HintPath>
     </Reference>
     <Reference Include="MCMv5">
-      <HintPath>D:\SteamLibrary\steamapps\workshop\content\261550\3623885977\bin\Win64_Shipping_Client\MCMv5.dll</HintPath>
+      <HintPath>$(McmModule)\bin\Win64_Shipping_Client\MCMv5.dll</HintPath>
     </Reference>
-    <Reference Include="SandBox.ViewModelCollection">
-      <HintPath>D:\SteamLibrary\steamapps\common\Mount &amp; Blade II Bannerlord\Modules\SandBox\bin\Win64_Shipping_Client\SandBox.ViewModelCollection.dll</HintPath>
+    <Reference Include="SandBox.View">
+      <HintPath>$(BannerlordRoot)\Modules\SandBox\bin\Win64_Shipping_Client\SandBox.View.dll</HintPath>
+    </Reference>
+    <Reference Include="TaleWorlds.CampaignSystem">
+      <HintPath>$(BannerlordClientBin)\TaleWorlds.CampaignSystem.dll</HintPath>
+    </Reference>
+    <Reference Include="TaleWorlds.CampaignSystem.ViewModelCollection">
+      <HintPath>$(BannerlordClientBin)\TaleWorlds.CampaignSystem.ViewModelCollection.dll</HintPath>
+    </Reference>
+    <Reference Include="TaleWorlds.Core">
+      <HintPath>$(BannerlordClientBin)\TaleWorlds.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="TaleWorlds.Library">
+      <HintPath>$(BannerlordClientBin)\TaleWorlds.Library.dll</HintPath>
+    </Reference>
+    <Reference Include="TaleWorlds.Localization">
+      <HintPath>$(BannerlordClientBin)\TaleWorlds.Localization.dll</HintPath>
+    </Reference>
+    <Reference Include="TaleWorlds.MountAndBlade">
+      <HintPath>$(BannerlordClientBin)\TaleWorlds.MountAndBlade.dll</HintPath>
+    </Reference>
+    <Reference Include="TaleWorlds.ObjectSystem">
+      <HintPath>$(BannerlordClientBin)\TaleWorlds.ObjectSystem.dll</HintPath>
+    </Reference>
+    <Reference Include="TaleWorlds.ScreenSystem">
+      <HintPath>$(BannerlordClientBin)\TaleWorlds.ScreenSystem.dll</HintPath>
     </Reference>
     <Reference Include="System" />
     <Reference Include="System.Core" />
-    <Reference Include="System.Xml.Linq" />
-    <Reference Include="System.Data.DataSetExtensions" />
-    <Reference Include="Microsoft.CSharp" />
-    <Reference Include="System.Data" />
-    <Reference Include="System.Net.Http" />
     <Reference Include="System.Xml" />
-    <Reference Include="TaleWorlds.CampaignSystem">
-      <HintPath>D:\SteamLibrary\steamapps\common\Mount &amp; Blade II Bannerlord\Modules\GetYourHouseInOrder\bin\Win64_Shipping_Client\TaleWorlds.CampaignSystem.dll</HintPath>
-    </Reference>
-    <Reference Include="TaleWorlds.CampaignSystem.ViewModelCollection">
-      <HintPath>D:\SteamLibrary\steamapps\common\Mount &amp; Blade II Bannerlord\bin\Win64_Shipping_Client\TaleWorlds.CampaignSystem.ViewModelCollection.dll</HintPath>
-    </Reference>
-    <Reference Include="TaleWorlds.Core">
-      <HintPath>D:\SteamLibrary\steamapps\common\Mount &amp; Blade II Bannerlord\Modules\GetYourHouseInOrder\bin\Win64_Shipping_Client\TaleWorlds.Core.dll</HintPath>
-    </Reference>
-    <Reference Include="TaleWorlds.Library">
-      <HintPath>D:\SteamLibrary\steamapps\common\Mount &amp; Blade II Bannerlord\Modules\GetYourHouseInOrder\bin\Win64_Shipping_Client\TaleWorlds.Library.dll</HintPath>
-    </Reference>
-    <Reference Include="TaleWorlds.Localization">
-      <HintPath>D:\SteamLibrary\steamapps\common\Mount &amp; Blade II Bannerlord\Modules\GetYourHouseInOrder\bin\Win64_Shipping_Client\TaleWorlds.Localization.dll</HintPath>
-    </Reference>
-    <Reference Include="TaleWorlds.MountAndBlade">
-      <HintPath>D:\SteamLibrary\steamapps\common\Mount &amp; Blade II Bannerlord\Modules\GetYourHouseInOrder\bin\Win64_Shipping_Client\TaleWorlds.MountAndBlade.dll</HintPath>
-    </Reference>
-    <Reference Include="TaleWorlds.ObjectSystem">
-      <HintPath>D:\SteamLibrary\steamapps\common\Mount &amp; Blade II Bannerlord\Modules\GetYourHouseInOrder\bin\Win64_Shipping_Client\TaleWorlds.ObjectSystem.dll</HintPath>
-    </Reference>
   </ItemGroup>
   <ItemGroup>
     <Compile Include="src\Domain\Enums\GroupOrder.cs" />
-    <Compile Include="src\Common\Extensions.cs" />
     <Compile Include="src\GUI\EncyclopediaHeroPagePrefabExtension.cs" />
     <Compile Include="src\GUI\EncyclopediaHeroPageVMMixin.cs" />
     <Compile Include="src\Common\HeroHelper.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="src\Engine\TelepathyBehaviour.cs" />
+    <Compile Include="src\Engine\PendingCall.cs" />
+    <Compile Include="src\Patches\RemoteDialoguePatch.cs" />
     <Compile Include="src\Common\TelepathySettings.cs" />
-    <Compile Include="src\Patches\BarterPatch.cs" />
-    <Compile Include="src\Patches\FlattenedTroopRosterPatch.cs" />
-    <Compile Include="src\Patches\GameMenuManagerPatch.cs" />
     <Compile Include="src\TelepathySubModule.cs" />
   </ItemGroup>
   <ItemGroup>
-    <EmbeddedResource Include="src\GUI\Prefabs\EncyclopediaHeroPageInject.xml" />
+    <EmbeddedResource Include="src\GUI\Prefabs\EncyclopediaHeroPageInject.xml">
+      <LogicalName>TelepathyV2.EncyclopediaHeroPageInject.xml</LogicalName>
+    </EmbeddedResource>
   </ItemGroup>
+
+  <ItemGroup>
+    <BannerlordModule Include="$(BannerlordRoot)\Modules\Native">
+      <ModuleId>Native</ModuleId>
+      <GameVersion>v1.5.7</GameVersion>
+    </BannerlordModule>
+    <BannerlordModule Include="$(BannerlordRoot)\Modules\SandBox">
+      <ModuleId>Sandbox</ModuleId>
+      <GameVersion>v1.5.7</GameVersion>
+    </BannerlordModule>
+    <BannerlordModule Include="$(HarmonyModule)">
+      <ModuleId>Bannerlord.Harmony</ModuleId>
+    </BannerlordModule>
+    <BannerlordModule Include="$(UIExtenderModule)">
+      <ModuleId>Bannerlord.UIExtenderEx</ModuleId>
+    </BannerlordModule>
+    <BannerlordModule Include="$(McmModule)">
+      <ModuleId>Bannerlord.MBOptionScreen</ModuleId>
+    </BannerlordModule>
+  </ItemGroup>
+  <Target Name="VerifyBannerlordModules" Outputs="%(BannerlordModule.Identity)\%(BannerlordModule.ModuleId)">
+    <Error Condition="!Exists('%(BannerlordModule.Identity)\SubModule.xml')"
+           Text="Missing SubModule.xml for %(BannerlordModule.ModuleId) at %(BannerlordModule.Identity)." />
+    <XmlPeek XmlInputPath="%(BannerlordModule.Identity)\SubModule.xml"
+             Query="/Module/Id/@value">
+      <Output TaskParameter="Result" PropertyName="ResolvedModuleId" />
+    </XmlPeek>
+    <Error Condition="'$(ResolvedModuleId)' != '%(BannerlordModule.ModuleId)'"
+           Text="Expected %(BannerlordModule.ModuleId), found $(ResolvedModuleId) in %(BannerlordModule.Identity)." />
+    <XmlPeek XmlInputPath="%(BannerlordModule.Identity)\SubModule.xml"
+             Query="/Module/Version/@value" Condition="'%(BannerlordModule.GameVersion)' != ''">
+      <Output TaskParameter="Result" PropertyName="ResolvedGameVersion" />
+    </XmlPeek>
+    <Error Condition="'%(BannerlordModule.GameVersion)' != '' And '$(ResolvedGameVersion)' != '%(BannerlordModule.GameVersion)'"
+           Text="This source targets %(BannerlordModule.GameVersion) but %(BannerlordModule.ModuleId) is $(ResolvedGameVersion)." />
+  </Target>
+  <Target Name="VerifyBannerlordReferences" BeforeTargets="ResolveAssemblyReferences" DependsOnTargets="VerifyBannerlordModules">
+    <Error Condition="'%(Reference.HintPath)' != '' And !Exists('%(Reference.HintPath)')"
+           Text="Missing %(Reference.Identity) at %(Reference.HintPath)." />
+  </Target>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

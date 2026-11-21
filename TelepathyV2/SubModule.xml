@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Module>
+  <Name value="TelepathyV2" />
+  <Id value="TelepathyV2" />
+  <Version value="v1.5.7" />
+  <ModuleType value="Community" />
+  <Official value="false" />
+  <DefaultModule value="false" />
+  <SingleplayerModule value="true" />
+  <MultiplayerModule value="false" />
+  <DependedModules>
+    <DependedModule Id="Bannerlord.Harmony" DependentVersion="v2.4.2.248" />
+    <DependedModule Id="Bannerlord.ButterLib" DependentVersion="v2.12.0" />
+    <DependedModule Id="Bannerlord.UIExtenderEx" DependentVersion="v3.0.3" />
+    <DependedModule Id="Bannerlord.MBOptionScreen" DependentVersion="v5.13.1" />
+    <DependedModule Id="Native" DependentVersion="v1.5.7.125802" />
+    <DependedModule Id="SandBoxCore" DependentVersion="v1.5.7.125802" />
+    <DependedModule Id="Sandbox" DependentVersion="v1.5.7.125802" />
+    <DependedModule Id="StoryMode" DependentVersion="v1.5.7.125802" />
+  </DependedModules>
+  <SubModules>
+    <SubModule>
+      <Name value="TelepathyV2" />
+      <DLLName value="TelepathyV2.dll" />
+      <SubModuleClassType value="TelepathyV2.TelepathySubModule" />
+      <Tags>
+        <Tag key="DedicatedServerType" value="none" />
+        <Tag key="IsNoRenderModeElement" value="false" />
+      </Tags>
+    </SubModule>
+  </SubModules>
+</Module>
