@@ -6,6 +6,10 @@ namespace TelepathyV2
 {
     public sealed class TelepathySettings : AttributeGlobalSettings<TelepathySettings>
     {
+        private static readonly TelepathySettings Defaults = new TelepathySettings();
+
+        internal static TelepathySettings Current => GlobalSettings<TelepathySettings>.Instance ?? Defaults;
+
         public override string DisplayName => "TelepathyV2";
         public override string FolderName => "TelepathyV2";
         public override string Id => "TelepathyV2";

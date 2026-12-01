@@ -27,7 +27,7 @@ namespace TelepathyV2
             try
             {
                 // Check that failed conversations can be cleaned up before exposing the button.
-                TelepathyBehaviour.VerifyConversationApi();
+                MapConversationSession.VerifyConversationApi();
                 _harmony = new Harmony(HarmonyId);
                 _harmony.CreateClassProcessor(typeof(RemoteDialoguePatch)).Patch();
 

@@ -1,15 +1,13 @@
-﻿using MCM.Abstractions.Base.Global;
-using TaleWorlds.CampaignSystem;
+﻿using TaleWorlds.CampaignSystem;
 using TaleWorlds.CampaignSystem.Settlements;
+using TaleWorlds.Core;
 using TaleWorlds.Library;
 
 namespace TelepathyV2
 {
     internal static class HeroHelper
     {
-        private static readonly TelepathySettings Defaults = new TelepathySettings();
-
-        internal static TelepathySettings Settings => GlobalSettings<TelepathySettings>.Instance ?? Defaults;
+        internal static Hero PlayerHero => (Game.Current?.PlayerTroop as CharacterObject)?.HeroObject;
 
         internal static Vec2? TryGetHeroPosition(Hero hero)
         {
@@ -49,7 +47,7 @@ namespace TelepathyV2
                 if (!settlement.IsTown && !settlement.IsCastle && !settlement.IsVillage)
                     continue;
 
-                double distance = PendingCall.Distance(position.Value, settlement.Position.ToVec2());
+                double distance = MapDistance.Between(position.Value, settlement.Position.ToVec2());
 
                 if (distance < bestDistance)
                 {

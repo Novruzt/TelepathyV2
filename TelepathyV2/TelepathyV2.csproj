@@ -92,6 +92,13 @@
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="src\Engine\TelepathyBehaviour.cs" />
     <Compile Include="src\Engine\PendingCall.cs" />
+    <Compile Include="src\Common\MapDistance.cs" />
+    <Compile Include="src\Engine\CallNotifications.cs" />
+    <Compile Include="src\Engine\CallRequestRules.cs" />
+    <Compile Include="src\Engine\MapConversationSession.cs" />
+    <Compile Include="src\Engine\PendingCallQueue.cs" />
+    <Compile Include="src\Engine\PendingCallSave.cs" />
+    <Compile Include="src\Engine\RemoteDialogue.cs" />
     <Compile Include="src\Patches\RemoteDialoguePatch.cs" />
     <Compile Include="src\Common\TelepathySettings.cs" />
     <Compile Include="src\TelepathySubModule.cs" />

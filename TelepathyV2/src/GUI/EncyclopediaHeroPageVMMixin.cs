@@ -11,7 +11,7 @@ namespace TelepathyV2
     public sealed class EncyclopediaHeroPageVMMixin : BaseViewModelMixin<EncyclopediaHeroPageVM>
     {
         private TelepathyBehaviour _behaviour;
-        private TelepathyBehaviour.RequestStatus _offer;
+        private RequestStatus _offer;
 
         public EncyclopediaHeroPageVMMixin(EncyclopediaHeroPageVM vm) : base(vm)
         {

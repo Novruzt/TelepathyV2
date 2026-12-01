@@ -29,7 +29,7 @@ namespace TelepathyV2.Patches
                 return true;
 
             // The start token is shared with other mods. Leave unlisted lines to the game.
-            if (!PhysicalOptions.Contains(__instance.Id) && !(QuestOptions.Contains(__instance.Id) && HeroHelper.Settings.HideQuestDialogLines))
+            if (!PhysicalOptions.Contains(__instance.Id) && !(QuestOptions.Contains(__instance.Id) && TelepathySettings.Current.HideQuestDialogLines))
                 return true;
 
             __result = false;
